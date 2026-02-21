@@ -1,0 +1,1412 @@
+﻿<!doctype html>
+<html lang="en" ng-app="horizonApp">
+<head>
+  <meta charset="utf-8">
+  <title>Horizon Stainless Steel</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --brand-red: #cf1f2b;
+      --brand-red-dark: #ab0f1f;
+      --bg-soft: #f4f6fb;
+      --text-main: #1f2430;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background:
+        radial-gradient(1400px 600px at -10% -20%, #ffe7ea 0%, transparent 60%),
+        radial-gradient(900px 420px at 110% -10%, #e8eefc 0%, transparent 58%),
+        var(--bg-soft);
+      color: var(--text-main);
+      animation: pageIn .45s ease-out;
+    }
+    .topbar {
+      background:
+        linear-gradient(110deg, #6f090f 0%, #b60d1c 42%, #cc1827 70%, #7b0a11 100%);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(118, 8, 18, .3);
+      border-bottom: 1px solid rgba(211, 170, 87, .35);
+    }
+    .logo { width: 120px; border-radius: 8px; background: #fff; padding: 3px; box-shadow: 0 4px 10px rgba(0,0,0,.12); }
+    .card-soft {
+      border: 0;
+      border-radius: 14px;
+      box-shadow: 0 10px 26px rgba(22, 32, 72, .08);
+      background: rgba(255,255,255,.96);
+      backdrop-filter: blur(2px);
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .card-soft:hover { transform: translateY(-2px); box-shadow: 0 16px 28px rgba(22, 32, 72, .12); }
+    .btn { transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease; }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(0,0,0,.12); }
+    .thumb { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid #d4dbe6; }
+    .catalog-img { width: 100%; height: 280px; object-fit: contain; object-position: center; border-radius: 10px; background: #eef1f6; transition: transform .3s ease; }
+    .catalog-card:hover .catalog-img { transform: scale(1.03); }
+    .size-picker {
+      border: 1px solid #d5dceb;
+      border-radius: 10px;
+      font-size: .86rem;
+      animation: fadeUp .35s ease both;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .size-picker:focus {
+      border-color: #cf1f2b;
+      box-shadow: 0 0 0 .2rem rgba(207,31,43,.14);
+    }
+    .size-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(211,170,87,.45);
+      background: rgba(211,170,87,.1);
+      color: #7f5b10;
+      font-size: .72rem;
+      letter-spacing: .02em;
+      animation: popIn .28s ease both;
+    }
+    .hero { width: 100%; height: auto; max-height: 560px; object-fit: contain; object-position: center; border-radius: 12px; background: transparent; display: block; }
+    .fade-up { animation: fadeUp .5s ease both; }
+    .delay-1 { animation-delay: .05s; }
+    .delay-2 { animation-delay: .1s; }
+    .delay-3 { animation-delay: .15s; }
+    .delay-4 { animation-delay: .2s; }
+    .route-fade { animation: routeFade .35s ease; }
+    .catalog-card { animation: fadeUp .5s ease both; }
+    .catalog-card:nth-child(2n) { animation-delay: .05s; }
+    .catalog-card:nth-child(3n) { animation-delay: .12s; }
+    .catalog-card:nth-child(4n) { animation-delay: .18s; }
+    .catalog-head { animation: fadeUp .45s ease both; }
+    .cart-strip { animation: popIn .35s ease both; }
+    .catalog-card { transition: transform .22s ease; }
+    .catalog-card:hover { transform: translateY(-4px); }
+    @keyframes pageIn { from { opacity: .2; } to { opacity: 1; } }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes routeFade {
+      from { opacity: .1; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes loginPop {
+      from { opacity: 0; transform: scale(.96) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes floatBlob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .force-show { display: block; }
+    .login-shell {
+      min-height: 72vh;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(560px 260px at 10% 8%, rgba(207, 31, 43, .15), transparent 60%),
+        radial-gradient(500px 220px at 90% 18%, rgba(20, 85, 220, .12), transparent 58%),
+        linear-gradient(180deg, #ffffff, #f5f7fd);
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+    }
+    .login-shell::before,
+    .login-shell::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      opacity: .65;
+      animation: floatBlob 7s ease-in-out infinite;
+    }
+    .login-shell::before {
+      width: 220px;
+      height: 220px;
+      background: rgba(207, 31, 43, .12);
+      left: -70px;
+      top: -60px;
+    }
+    .login-shell::after {
+      width: 260px;
+      height: 260px;
+      background: rgba(57, 106, 240, .12);
+      right: -90px;
+      bottom: -100px;
+      animation-delay: 1.1s;
+    }
+    .login-card {
+      width: min(460px, 92%);
+      position: relative;
+      z-index: 1;
+      border: 1px solid rgba(255,255,255,.8);
+      animation: loginPop .45s ease both;
+    }
+    .login-title { letter-spacing: .2px; margin-bottom: 6px; }
+    .subtle { color: #6a7282; font-size: .92rem; }
+    .order-history-wrap { max-height: 68vh; overflow: auto; padding-right: 4px; }
+    .history-card {
+      border: 1px solid #e6ebf5;
+      border-left: 4px solid var(--brand-red);
+      border-radius: 12px;
+      padding: 10px;
+      background: #fff;
+      animation: fadeUp .35s ease both;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .history-card:hover { transform: translateX(3px); box-shadow: 0 10px 20px rgba(20,25,50,.08); }
+    .history-card:nth-child(2n) { animation-delay: .05s; }
+    .history-card:nth-child(3n) { animation-delay: .1s; }
+    .order-form-card { animation: slideInLeft .45s ease both; }
+    .site-shell {
+      background: #0a0a0d;
+      color: #f2f3f7;
+      border-radius: 16px;
+      border: 1px solid rgba(211,170,87,.28);
+      overflow: hidden;
+      position: relative;
+    }
+    .site-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(900px 320px at 95% -12%, rgba(207,31,43,.33), transparent 60%),
+        radial-gradient(720px 260px at -10% 16%, rgba(211,170,87,.16), transparent 58%),
+        linear-gradient(180deg, rgba(255,255,255,.03), transparent 45%);
+      pointer-events: none;
+    }
+    .site-content {
+      position: relative;
+      z-index: 1;
+      padding: 28px;
+    }
+    .site-kicker {
+      color: #d3aa57;
+      font-size: .68rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .site-title {
+      font-size: clamp(2rem, 4.6vw, 4.3rem);
+      line-height: .92;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: .02em;
+    }
+    .site-title span {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,.45);
+    }
+    .site-text {
+      color: rgba(242,243,247,.75);
+      line-height: 1.8;
+      margin-top: 16px;
+      max-width: 620px;
+    }
+    .home-banner {
+      margin-top: 22px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(211,170,87,.3);
+      box-shadow: 0 20px 34px rgba(0,0,0,.35);
+      position: relative;
+      animation: fadeUp .75s ease both;
+    }
+    .home-banner img {
+      width: 100%;
+      height: clamp(360px, 50vw, 560px);
+      object-fit: contain;
+      object-position: center;
+      background: #0d1119;
+      display: block;
+      animation: kenBurn 10s ease-in-out infinite alternate;
+    }
+    .home-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, rgba(0,0,0,.18), transparent 46%),
+        linear-gradient(0deg, rgba(0,0,0,.35), transparent 50%);
+      pointer-events: none;
+    }
+    .home-banner-tag {
+      position: absolute;
+      right: 14px;
+      bottom: 12px;
+      z-index: 1;
+      font-size: .66rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #f6d89a;
+      background: rgba(0,0,0,.5);
+      border: 1px solid rgba(211,170,87,.45);
+      border-radius: 999px;
+      padding: 6px 10px;
+      animation: pulseTag 2.2s ease-in-out infinite;
+    }
+    .site-cta-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .site-btn {
+      border: 1px solid rgba(255,255,255,.35);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-size: .68rem;
+      transition: .22s ease;
+    }
+    .site-btn:hover { transform: translateY(-2px); border-color: #d3aa57; color: #d3aa57; }
+    .site-btn.primary {
+      background: linear-gradient(135deg, #d9303f, #a11422);
+      border-color: transparent;
+      box-shadow: 0 10px 24px rgba(207,31,43,.35);
+    }
+    .site-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .site-card {
+      background: linear-gradient(180deg, #17110f, #121010);
+      border: 1px solid rgba(211,170,87,.22);
+      border-radius: 12px;
+      padding: 16px;
+      animation: fadeUp .45s ease both;
+    }
+    .site-card:nth-child(2) { animation-delay: .07s; }
+    .site-card:nth-child(3) { animation-delay: .12s; }
+    .site-card:nth-child(4) { animation-delay: .18s; }
+    .site-card small {
+      color: #d3aa57;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-size: .62rem;
+    }
+    .site-card h6 {
+      margin: 8px 0;
+      font-size: 1.15rem;
+      color: #fff;
+      letter-spacing: .04em;
+    }
+    .site-card p {
+      margin: 0;
+      color: rgba(242,243,247,.77);
+      font-size: .82rem;
+      line-height: 1.65;
+    }
+    .about-block {
+      margin-top: 18px;
+      background: linear-gradient(180deg, #17120f, #121012);
+      border: 1px solid rgba(211,170,87,.22);
+      border-left: 4px solid #cf1f2b;
+      border-radius: 12px;
+      padding: 16px;
+      animation: fadeUp .5s ease both;
+    }
+    .about-block h6 {
+      margin: 0 0 6px;
+      color: #fff;
+      font-size: 1.05rem;
+    }
+    .about-block p {
+      margin: 0;
+      color: rgba(242,243,247,.72);
+      line-height: 1.75;
+      font-size: .9rem;
+    }
+    .about-block a {
+      color: #d3aa57;
+      text-decoration: none;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes kenBurn {
+      0% { transform: translateY(0); filter: brightness(.96); }
+      100% { transform: translateY(-3px); filter: brightness(1); }
+    }
+    @keyframes pulseTag {
+      0%, 100% { opacity: .85; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-2px); }
+    }
+    @media (max-width: 992px) {
+      .site-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 576px) {
+      .site-grid { grid-template-columns: 1fr; }
+      .site-content { padding: 18px; }
+      .home-banner img { height: 250px; }
+    }
+    .order-summary-box { animation: pulseSoft 2.8s ease-in-out infinite; }
+    .cart-item-row { animation: popIn .25s ease both; }
+    .status-pill {
+      border-radius: 999px;
+      font-size: .78rem;
+      padding: 4px 9px;
+      font-weight: 600;
+      display: inline-block;
+    }
+    .status-pending { background: #fff5d8; color: #8b6500; }
+    .status-confirmed { background: #e9f7ef; color: #17623b; }
+    .status-dispatched { background: #e8f0ff; color: #214f9b; }
+    .status-delivered { background: #efe8ff; color: #5f3e99; }
+    .dashboard-shell { animation: fadeUp .45s ease both; }
+    .metric-card {
+      color: #fff;
+      border-radius: 16px;
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 16px 26px rgba(20, 25, 50, .22);
+      animation: tileIn .5s ease both;
+      transition: transform .22s ease, box-shadow .22s ease;
+      min-height: 132px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .metric-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 34px rgba(20, 25, 50, .26);
+    }
+    .metric-card::after {
+      content: "";
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      border-radius: 999px;
+      right: -45px;
+      top: -62px;
+      background: rgba(255,255,255,.16);
+      animation: glowDrift 5.5s ease-in-out infinite;
+    }
+    .metric-products { background: linear-gradient(135deg, #2c63f1, #173a98); }
+    .metric-catalog { background: linear-gradient(135deg, #0f8e7e, #0f5f54); }
+    .metric-revenue { background: linear-gradient(135deg, #7e2cff, #4f1ca1); }
+    .metric-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: .87rem;
+      opacity: .95;
+      position: relative;
+      z-index: 1;
+    }
+    .metric-tag {
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+    }
+    .metric-value {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: .2px;
+      line-height: 1;
+      animation: numberPulse .9s ease;
+      position: relative;
+      z-index: 1;
+    }
+    .metric-foot {
+      font-size: .78rem;
+      opacity: .9;
+      position: relative;
+      z-index: 1;
+    }
+    .metric-private {
+      letter-spacing: .8px;
+      opacity: .9;
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+    .hero-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      animation: heroIn .7s ease both;
+      border: 1px solid #dfe7fa;
+      background:
+        radial-gradient(500px 200px at 100% 0, rgba(17, 61, 178, .08), transparent 65%),
+        #f9fbff;
+      padding: 8px;
+    }
+    .hero-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(255,255,255,.08), transparent 40%);
+      pointer-events: none;
+    }
+    .hero-wrap:hover .hero {
+      transform: scale(1.01);
+    }
+    .hero {
+      transition: transform .35s ease;
+      border-radius: 12px;
+    }
+    .orders-page-shell {
+      background:
+        radial-gradient(680px 220px at -8% -14%, rgba(210, 34, 57, .12), transparent 60%),
+        radial-gradient(620px 220px at 110% -8%, rgba(41, 77, 189, .12), transparent 60%),
+        #f8faff;
+      border-radius: 16px;
+      border: 1px solid #dfe8fb;
+      padding: 14px;
+      animation: fadeUp .45s ease both;
+    }
+    .order-form-shell {
+      border: 1px solid #e3e9f7;
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 16px 26px rgba(21, 30, 62, .08);
+      overflow: hidden;
+    }
+    .order-form-head {
+      background: linear-gradient(115deg, rgba(207,31,43,.95), rgba(153,15,28,.96));
+      color: #fff;
+      padding: 12px 14px;
+      position: relative;
+    }
+    .order-form-head::after {
+      content: "";
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      right: -30px;
+      top: -44px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.15);
+    }
+    .order-form-body { padding: 14px; }
+    .order-summary-box {
+      background: linear-gradient(180deg, #fdfdff, #f5f8ff);
+      border: 1px solid #e1e8f8;
+      animation: pulseSoft 2.8s ease-in-out infinite;
+    }
+    .order-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .history-page-shell {
+      animation: fadeUp .5s ease both;
+      background:
+        radial-gradient(600px 220px at -8% -18%, rgba(27, 108, 234, .12), transparent 62%),
+        radial-gradient(500px 200px at 110% -10%, rgba(209, 28, 45, .1), transparent 60%),
+        #f8faff;
+      border-radius: 16px;
+      border: 1px solid #dfe7fa;
+      padding: 14px;
+    }
+    .history-head {
+      border: 1px solid #e4ebfb;
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .history-badge {
+      border-radius: 999px;
+      background: #eef3ff;
+      color: #2f4e92;
+      border: 1px solid #d8e3ff;
+      padding: 4px 10px;
+      font-size: .78rem;
+      font-weight: 600;
+      margin-right: 6px;
+      display: inline-block;
+    }
+    .history-card {
+      border: 1px solid #e6ebf5;
+      border-left: 4px solid var(--brand-red);
+      border-radius: 12px;
+      padding: 10px;
+      background: #fff;
+      animation: fadeUp .35s ease both;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .history-card:hover {
+      transform: translateX(3px) translateY(-2px);
+      box-shadow: 0 10px 20px rgba(20,25,50,.08);
+    }
+    .history-headline {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .order-form-card { animation: slideInLeft .45s ease both; }
+    @keyframes tileIn {
+      from { opacity: 0; transform: translateY(10px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes numberPulse {
+      0% { transform: scale(.94); opacity: .6; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes glowDrift {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+    @keyframes heroIn {
+      from { opacity: .2; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-10px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes pulseSoft {
+      0%, 100% { box-shadow: inset 0 0 0 rgba(207,31,43,0); }
+      50% { box-shadow: inset 0 0 0 999px rgba(207,31,43,.02); }
+    }
+  </style></head>
+<body ng-controller="NavController">
+  <header class="topbar py-2">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <div class="d-flex align-items-center gap-2">
+        <img src="/assets/horizon-logo.jpeg" alt="Horizon" class="logo">
+        <div>
+          <div class="fw-bold">Horizon Stainless Steel</div>
+        </div>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-sm btn-light" href="#/home">Home</a>
+        <a class="btn btn-sm btn-light" href="#/about">About Us</a>
+        <a class="btn btn-sm btn-light" href="#/login" ng-if="!isLoggedIn">Login</a>
+        <a class="btn btn-sm btn-light" href="#/catalog" ng-if="isLoggedIn">Catalogue</a>
+        <a class="btn btn-sm btn-light" href="#/orders" ng-if="isLoggedIn">Place Order</a>
+        <a class="btn btn-sm btn-light" href="#/order-history" ng-if="isLoggedIn && isAdmin">Order History</a>
+        <button class="btn btn-sm btn-dark" ng-if="isLoggedIn" ng-click="logout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container py-3">
+    <div class="alert alert-danger py-2" ng-if="globalError">[[ globalError ]]</div>
+    <div class="route-fade" ng-view></div>
+  </main>
+
+  <script type="text/ng-template" id="home.html">
+    <div class="site-shell">
+      <div class="site-content">
+        <div>
+          <div class="site-kicker">Horizon Stainless Steel</div>
+          <h1 class="site-title">Your Search For <span>Quality Products</span> Ends Here</h1>
+          <p class="site-text">
+            Welcome to Horizon. We craft premium stainless steel kitchenware, cookware, tableware and
+            tiffinware with trusted finishing and durable quality for daily life.
+          </p>
+          <div class="site-cta-row">
+            <a class="site-btn primary" href="#/catalog">Explore Catalogue</a>
+            <a class="site-btn" href="#/about">Read About Us</a>
+          </div>
+          <div class="home-banner">
+            <img src="/assets/products/dashboard-hero.jpg" alt="Horizon Hero">
+            <div class="home-banner-tag">Trusted Brand Since 2007</div>
+          </div>
+        </div>
+
+        <div class="site-grid">
+          <article class="site-card">
+            <small>Category 01</small>
+            <h6>Kitchenware</h6>
+            <p>Storage dabbas, utility containers and everyday essentials designed for practical kitchens.</p>
+          </article>
+          <article class="site-card">
+            <small>Category 02</small>
+            <h6>Cookware</h6>
+            <p>Kadai, boilers and cookware range built for strength, long life and clean performance.</p>
+          </article>
+          <article class="site-card">
+            <small>Category 03</small>
+            <h6>Tableware</h6>
+            <p>Elegant stainless products for serving, dining and family meal presentations.</p>
+          </article>
+          <article class="site-card">
+            <small>Category 04</small>
+            <h6>Tiffinware</h6>
+            <p>Durable lunch and carry solutions designed for school, office and travel use.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </script>
+
+  <script type="text/ng-template" id="about.html">
+    <div class="site-shell">
+      <div class="site-content">
+        <div class="site-kicker">The Company</div>
+        <h1 class="site-title">About <span>Horizon</span></h1>
+        <p class="site-text">
+          Horizon Stainless Steel, by Shree Aadeshwar Innovations India, has grown since 2007 with a
+          simple focus: reliable stainless steel products, thoughtful design, and customer trust.
+        </p>
+
+        <div class="about-block">
+          <h6>Our Journey</h6>
+          <p>
+            From Chennai to homes across India, we expanded from core utility products into full
+            kitchenware, cookware, tableware and tiffinware collections.
+          </p>
+        </div>
+        <div class="about-block">
+          <h6>What We Stand For</h6>
+          <p>
+            Quality manufacturing, continuous product improvement and long-term value in every piece of
+            Horizon stainless steel.
+          </p>
+        </div>
+        <div class="about-block">
+          <h6>Contact</h6>
+          <p>Email: <a href="mailto:saiindiaa@gmail.com">saiindiaa@gmail.com</a></p>
+        </div>
+      </div>
+    </div>
+  </script>
+
+  <script type="text/ng-template" id="login.html">
+    <div class="login-shell">
+      <div class="card-soft p-3 login-card">
+        <h5 class="login-title">[[ isRegisterMode ? (loginRole === 'admin' ? 'Create Admin Account' : 'Create User Account') : (loginRole === 'admin' ? 'Admin Login' : 'User Login') ]]</h5>
+        <p class="subtle mb-3">Select login type, then sign in to continue.</p>
+
+        <div class="d-flex gap-2 mb-3">
+          <button type="button" class="btn btn-sm" ng-class="loginRole === 'user' ? 'btn-danger' : 'btn-outline-secondary'" ng-click="setRole('user')">User Login</button>
+          <button type="button" class="btn btn-sm" ng-class="loginRole === 'admin' ? 'btn-danger' : 'btn-outline-secondary'" ng-click="setRole('admin')">Admin Login</button>
+        </div>
+
+        <form name="authFormRef" ng-submit="submitAuth(authFormRef)" novalidate>
+          <div class="mb-2">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" name="email" ng-model="authForm.email" required>
+            <div class="invalid-feedback force-show" ng-if="authFormRef.$submitted && authFormRef.email.$invalid">Valid email required.</div>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-control" name="password" ng-model="authForm.password" required minlength="6">
+            <div class="invalid-feedback force-show" ng-if="authFormRef.$submitted && authFormRef.password.$invalid">Minimum 6 characters.</div>
+          </div>
+          <button class="btn btn-danger w-100 mt-1" type="submit">[[ isRegisterMode ? 'Create' : 'Login' ]]</button>
+        </form>
+
+        <button class="btn btn-link px-0 mt-1" ng-click="toggleMode()">[[ isRegisterMode ? 'Already have account? Login' : 'Create new account' ]]</button>
+        <div class="subtle" ng-if="loginRole === 'admin'">Only whitelisted admin emails can use Admin Login.</div>
+        <div class="subtle" ng-if="loginRole === 'user'">Users can place orders, but cannot view order history.</div>
+      </div>
+    </div>
+  </script>
+
+  <script type="text/ng-template" id="dashboard.html">
+    <div class="dashboard-shell">
+      <div class="row g-3 mb-3">
+        <div class="col-lg-4 col-sm-6">
+          <div class="metric-card metric-products delay-1">
+            <div class="metric-top"><span>Total Products</span><span class="metric-tag">Live</span></div>
+            <div class="metric-value">[[ stats.totalProducts ]]</div>
+            <div class="metric-foot">Products active in catalogue</div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-sm-6">
+          <div class="metric-card metric-catalog delay-2">
+            <div class="metric-top"><span>Catalogue Status</span><span class="metric-tag">Ready</span></div>
+            <div class="metric-value">[[ stats.totalProducts > 0 ? 'Active' : 'Empty' ]]</div>
+            <div class="metric-foot">Manage products from catalogue section</div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-sm-12">
+          <div class="metric-card metric-revenue delay-4">
+            <div class="metric-top">
+              <span>Revenue</span>
+              <button class="btn btn-sm btn-light py-0 px-2" ng-click="toggleRevenue()">[[ showRevenue ? 'Hide' : 'Show' ]]</button>
+            </div>
+            <div class="metric-value" style="font-size:1.6rem;" ng-if="showRevenue">INR [[ stats.revenue | number:2 ]]</div>
+            <div class="metric-private" ng-if="!showRevenue">PRIVATE</div>
+            <div class="metric-foot">Visible only when you unlock it</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-soft hero-wrap">
+        <img src="/assets/products/dashboard-hero.jpg" alt="Horizon Banner" class="hero">
+      </div>
+    </div>
+  </script>
+
+  <script type="text/ng-template" id="catalog.html">
+    <div class="row g-3">
+      <div class="col-12 catalog-head">
+        <h5 class="mb-1">Product Catalogue</h5>
+        <p class="text-muted mb-3">Select product and add to cart</p>
+      </div>
+      <div class="col-12" ng-if="cartCount > 0">
+        <div class="card-soft p-2 d-flex justify-content-between align-items-center cart-strip">
+          <div><strong>Cart:</strong> [[ cartCount ]] item(s)</div>
+          <button class="btn btn-sm btn-danger" ng-click="goToOrders()">Proceed to Orders</button>
+        </div>
+      </div>
+      <div class="col-md-6 col-xl-4 catalog-card" ng-repeat="p in products track by p.id">
+        <div class="card-soft p-2 h-100">
+          <img class="catalog-img" ng-src="[[ p.imageUrl ]]" alt="[[ p.name ]]">
+          <div class="p-2">
+            <div class="fw-semibold">[[ p.name ]]</div>
+            <div class="text-muted" ng-if="p.sizeText">[[ p.sizeText ]]</div>
+            <div class="mt-2" ng-if="p.sizeOptions && p.sizeOptions.length">
+              <label class="form-label mb-1 small">Select Size</label>
+              <select class="form-select size-picker" ng-model="selectedSizes[p.id]">
+                <option ng-repeat="s in p.sizeOptions track by s" value="[[ s ]]">[[ s ]]</option>
+              </select>
+            </div>
+            <div class="mt-1 fw-bold text-danger">INR [[ p.price | number:2 ]]</div>
+            <button class="btn btn-sm btn-outline-danger mt-2" ng-click="addToCart(p)">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </script>
+
+  <script type="text/ng-template" id="orders.html">
+    <div class="orders-page-shell">
+      <div class="order-form-shell order-form-card">
+        <div class="order-form-head">
+          <h5 class="mb-0">Place / Update Order</h5>
+        </div>
+        <div class="order-form-body">
+          <div class="mb-2" ng-if="cartItems.length">
+            <div class="small fw-semibold mb-1">Cart Items</div>
+            <div class="d-flex flex-column gap-1">
+              <div class="d-flex justify-content-between align-items-center border rounded p-1 cart-item-row" ng-repeat="c in cartItems track by (c.productId + '-' + c.sizeOption)">
+                <div>
+                  <span>[[ getProductName(c.productId) ]]</span>
+                  <small class="text-muted"> ([[ c.sizeOption || 'Standard' ]]) x [[ c.qty ]]</small>
+                </div>
+                <button class="btn btn-sm btn-outline-primary" ng-click="useCartItem(c)">Use</button>
+              </div>
+            </div>
+            <button class="btn btn-sm btn-outline-secondary mt-2" type="button" ng-click="clearCart()">Clear Cart</button>
+          </div>
+          <form name="orderFormRef" ng-submit="saveOrder(orderFormRef)" novalidate>
+            <div class="row g-2">
+              <div class="col-md-6 mb-2">
+                <label class="form-label">Customer</label>
+                <input type="text" class="form-control" name="customer" ng-model="orderForm.customer" required minlength="2">
+              </div>
+              <div class="col-md-6 mb-2">
+                <label class="form-label">Product</label>
+                <select class="form-select" name="productId" ng-model="orderForm.productId" ng-change="onOrderProductChange()" required>
+                  <option value="">Select</option>
+                  <option ng-repeat="p in products track by p.id" value="[[ p.id ]]">[[ p.name ]] - INR [[ p.price | number:2 ]]</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row g-2" ng-if="selectedProduct && selectedProduct.sizeOptions && selectedProduct.sizeOptions.length">
+              <div class="col-md-6 mb-2">
+                <label class="form-label">Size</label>
+                <select class="form-select size-picker" name="sizeOption" ng-model="orderForm.sizeOption" required>
+                  <option ng-repeat="s in selectedProduct.sizeOptions track by s" value="[[ s ]]">[[ s ]]</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-2 mb-2 p-2 rounded border bg-light-subtle" ng-if="selectedProduct">
+              <img class="thumb" ng-src="[[ selectedProduct.imageUrl ]]" alt="[[ selectedProduct.name ]]">
+              <div>
+                <div class="fw-semibold">[[ selectedProduct.name ]]</div>
+                <small class="text-muted">[[ selectedProduct.sizeText ]]</small>
+                <div class="size-badge mt-1" ng-if="orderForm.sizeOption">[[ orderForm.sizeOption ]]</div>
+              </div>
+            </div>
+
+            <div class="row g-2">
+              <div class="col-12">
+                <label class="form-label">Qty</label>
+                <input type="number" class="form-control" name="quantity" ng-model="orderForm.quantity" ng-change="recalculateOrder()" required min="1">
+              </div>
+            </div>
+            <div class="bg-light p-2 rounded mt-2 order-summary-box">
+              <div class="d-flex justify-content-between"><span>Unit</span><strong>INR [[ orderCalc.unitPrice | number:2 ]]</strong></div>
+              <div class="d-flex justify-content-between"><span>Subtotal</span><strong>INR [[ orderCalc.subtotal | number:2 ]]</strong></div>
+              <div class="d-flex justify-content-between"><span>GST ([[ gstRate ]]%)</span><strong>INR [[ orderCalc.gstAmount | number:2 ]]</strong></div>
+              <div class="d-flex justify-content-between"><span>Total</span><strong>INR [[ orderCalc.totalWithGst | number:2 ]]</strong></div>
+            </div>
+
+            <div class="order-actions mt-2">
+              <button class="btn btn-danger" type="submit">[[ editOrderId ? 'Update' : 'Create' ]]</button>
+              <button class="btn btn-outline-secondary" type="button" ng-click="resetOrderForm(orderFormRef)">Clear</button>
+              <a class="btn btn-outline-primary" href="#/order-history" ng-if="isAdmin">View History</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </script>
+
+  <script type="text/ng-template" id="order-history.html">
+    <div class="history-page-shell">
+      <div class="history-head d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div>
+          <div class="history-headline">Order History</div>
+          <small class="text-muted">All orders with product image, status and time.</small>
+        </div>
+        <div>
+          <span class="history-badge">Total: [[ orders.length ]]</span>
+          <span class="history-badge">Pending: [[ pendingCount ]]</span>
+          <span class="history-badge">Delivered: [[ deliveredCount ]]</span>
+        </div>
+      </div>
+      <div class="card-soft p-3">
+          <div class="order-history-wrap d-flex flex-column gap-2">
+            <div class="history-card" ng-repeat="o in orders | orderBy:'-createdAt' track by o.id">
+              <div class="d-flex justify-content-between align-items-start gap-2">
+                <div class="d-flex gap-2">
+                  <img class="thumb" ng-src="[[ getProductImage(o.productId) ]]" alt="product">
+                  <div>
+                    <div class="fw-semibold">[[ getProductName(o.productId) ]]</div>
+                    <div class="small text-muted">Customer: [[ o.customer ]]</div>
+                    <div class="small text-muted">Size: [[ o.sizeOption || 'Standard' ]]</div>
+                    <div class="small text-muted">Qty: [[ o.quantity ]] | Total: INR [[ o.totalWithGst | number:2 ]]</div>
+                    <div class="small text-muted">[[ o.createdAt | date:'medium' ]]</div>
+                  </div>
+                </div>
+                <div class="text-end">
+                  <span class="status-pill"
+                        ng-class="{'status-pending': o.status==='Pending', 'status-confirmed': o.status==='Confirmed', 'status-dispatched': o.status==='Dispatched', 'status-delivered': o.status==='Delivered'}">
+                    [[ o.status ]]
+                  </span>
+                  <div class="mt-2 d-flex gap-1 justify-content-end">
+                    <button class="btn btn-sm btn-outline-primary" ng-click="goEdit(o)">Edit</button>
+                    <button class="btn btn-sm btn-outline-danger" ng-click="deleteOrder(o.id)">Delete</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+      </div>
+    </div>
+  </script>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular-route.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+  <script>
+    (function () {
+      const firebaseConfig = {
+        apiKey: 'AIzaSyAot5bsQsk9NGk3dsaK-gjIgM6Kox6x8Po',
+        authDomain: 'e-commerce-stainless-steel.firebaseapp.com',
+        databaseURL: 'https://e-commerce-stainless-steel-default-rtdb.firebaseio.com',
+        projectId: 'e-commerce-stainless-steel',
+        storageBucket: 'e-commerce-stainless-steel.firebasestorage.app',
+        messagingSenderId: '652485329853',
+        appId: '1:652485329853:web:08650c708652f1cc3808d4'
+      };
+
+      if (!firebase.apps.length) { firebase.initializeApp(firebaseConfig); }
+
+      const adminEmails = ['harsh.k@bcah.christuniversity.in', 'harshkjain1706@gmail.com'];
+      const seedProducts = [
+        { key: 'heritage-flat-milk-boiler', name: 'Heritage Flat Milk Boiler', sizeText: '3000 & 5000 ML', sizeOptions: ['3000 ML', '5000 ML'], price: 1499, imageUrl: '/assets/products/heritage-flat.jpg' },
+        { key: 'times-square-panira', name: 'Times Square Panira', sizeText: 'Small / Big', sizeOptions: ['Small', 'Big'], price: 999, imageUrl: '/assets/products/times-square-panira.jpg' },
+        { key: 'afghani-kashmiri-box', name: 'Afghani Kashmiri Spice Box', sizeText: 'Small / Big', sizeOptions: ['Small', 'Big'], price: 899, imageUrl: '/assets/products/afghani-kashmiri.jpg' },
+        { key: 'idly-pot', name: 'Idly Pot', sizeText: '4 / 6 / 8 Plates', sizeOptions: ['4 Plates', '6 Plates', '8 Plates'], price: 1599, imageUrl: '/assets/products/idly-pot.jpg' },
+        { key: 'gokul-butter-dish', name: 'Gokul Butter Dish', sizeText: '500 grams', sizeOptions: ['500 grams'], price: 599, imageUrl: '/assets/products/gokul-butter-dish.jpg' },
+        { key: 'lava-lunch-box', name: 'Lava Lunch Box', sizeText: 'Small / Big', sizeOptions: ['Small', 'Big'], price: 699, imageUrl: '/assets/products/lava-lunch-box.jpg' },
+        { key: 'spring-deep-dabbas', name: 'Spring Deep Dabbas', sizeText: '4 / 6 / 8 / 12 PCS Set', sizeOptions: ['4 PCS Set', '6 PCS Set', '8 PCS Set', '12 PCS Set'], price: 1299, imageUrl: '/assets/products/spring-deep-dabbas.jpg' }
+      ];
+      const obsoleteProductKeys = ['heritage-long-milk-boiler', 'hot-steamy-casserole', 'cooker-adak', 'one-oclock-lunch-box'];
+
+      const db = firebase.database();
+      const auth = firebase.auth();
+      const app = angular.module('horizonApp', ['ngRoute']);
+
+      app.config(['$routeProvider', '$interpolateProvider', '$locationProvider', function ($routeProvider, $interpolateProvider, $locationProvider) {
+        $interpolateProvider.startSymbol('[[');
+        $interpolateProvider.endSymbol(']]');
+        $locationProvider.hashPrefix('');
+
+        $routeProvider
+          .when('/home', { templateUrl: 'home.html' })
+          .when('/about', { templateUrl: 'about.html' })
+          .when('/login', { templateUrl: 'login.html', controller: 'LoginController' })
+          .when('/catalog', { templateUrl: 'catalog.html', controller: 'CatalogController', resolve: { auth: ['authService', function (a) { return a.requireAuth(); }] } })
+          .when('/orders', { templateUrl: 'orders.html', controller: 'OrdersController', resolve: { auth: ['authService', function (a) { return a.requireAuth(); }] } })
+          .when('/order-history', { templateUrl: 'order-history.html', controller: 'OrderHistoryController', resolve: { auth: ['authService', function (a) { return a.requireAdmin(); }] } })
+          .otherwise({ redirectTo: '/home' });
+      }]);
+
+      app.factory('authService', ['$q', '$location', '$rootScope', '$window', function ($q, $location, $rootScope, $window) {
+        let ready = false; let user = null; const deferred = $q.defer();
+        const roleKey = 'horizon-role';
+
+        function isAdminEmail(email) {
+          return adminEmails.indexOf((email || '').toLowerCase()) !== -1;
+        }
+        function setRole(role) {
+          const val = role === 'admin' ? 'admin' : 'user';
+          $window.localStorage.setItem(roleKey, val);
+          return val;
+        }
+        function getRole() {
+          const val = $window.localStorage.getItem(roleKey);
+          return val === 'admin' ? 'admin' : 'user';
+        }
+        function clearRole() {
+          $window.localStorage.removeItem(roleKey);
+        }
+
+        auth.onAuthStateChanged(function (u) {
+          user = u || null;
+          if (!user) {
+            clearRole();
+          }
+          ready = true;
+          if (deferred.promise.$$state.status === 0) deferred.resolve(user);
+          $rootScope.$applyAsync();
+        });
+
+        function waitForAuth() { return ready ? $q.resolve(user) : deferred.promise; }
+        function requireAuth() {
+          return waitForAuth().then(function (u) {
+            if (!u) {
+              $location.path('/login');
+              return $q.reject('AUTH_REQUIRED');
+            }
+            return u;
+          });
+        }
+        function isAdmin() {
+          return !!(user && getRole() === 'admin' && isAdminEmail(user.email));
+        }
+        function requireAdmin() {
+          return requireAuth().then(function () {
+            if (!isAdmin()) {
+              $location.path('/orders');
+              return $q.reject('ADMIN_REQUIRED');
+            }
+            return user;
+          });
+        }
+
+        return {
+          waitForAuth: waitForAuth,
+          requireAuth: requireAuth,
+          requireAdmin: requireAdmin,
+          isAdmin: isAdmin,
+          isAdminEmail: isAdminEmail,
+          setRole: setRole,
+          getRole: getRole,
+          getCurrentUser: function () { return user; },
+          login: function (e, p) { return auth.signInWithEmailAndPassword(e, p); },
+          register: function (e, p) { return auth.createUserWithEmailAndPassword(e, p); },
+          logout: function () { clearRole(); return auth.signOut(); }
+        };
+      }]);
+
+      app.factory('firebaseStore', [function () {
+        function mapSnapshot(snapshot) {
+          const data = snapshot.val() || {};
+          return Object.keys(data).map(function (id) { return Object.assign({ id: id }, data[id]); });
+        }
+
+        function ensureSeedProducts() {
+          return db.ref('products').once('value').then(function (snapshot) {
+            const current = snapshot.val() || {};
+            const updates = {};
+            Object.keys(current).forEach(function (key) {
+              const item = current[key];
+              const nm = item && item.name ? String(item.name).trim().toLowerCase() : '';
+              if (nm === 'harsh jain') {
+                updates[key] = null;
+              }
+              if (obsoleteProductKeys.indexOf(key) !== -1) {
+                updates[key] = null;
+              }
+            });
+            seedProducts.forEach(function (p) {
+              updates[p.key] = p;
+            });
+            if (!Object.keys(updates).length) {
+              return;
+            }
+            return db.ref('products').update(updates);
+          });
+        }
+
+        return {
+          productsRef: db.ref('products'),
+          ordersRef: db.ref('orders'),
+          mapSnapshot: mapSnapshot,
+          ensureSeedProducts: ensureSeedProducts
+        };
+      }]);
+
+      app.factory('cartService', ['$window', function ($window) {
+        const key = 'horizon-cart';
+        function read() {
+          try {
+            const value = JSON.parse($window.localStorage.getItem(key) || '[]');
+            return Array.isArray(value) ? value : [];
+          } catch (e) {
+            return [];
+          }
+        }
+        function write(items) {
+          $window.localStorage.setItem(key, JSON.stringify(items));
+        }
+        return {
+          list: function () { return read(); },
+          add: function (productId, sizeOption, qty) {
+            const items = read();
+            const q = Number(qty || 1);
+            const size = (sizeOption || 'Standard').trim();
+            const found = items.find(function (x) { return x.productId === productId && x.sizeOption === size; });
+            if (found) { found.qty += q; } else { items.push({ productId: productId, sizeOption: size, qty: q }); }
+            write(items);
+            return items;
+          },
+          consume: function (productId, sizeOption, qty) {
+            const items = read();
+            const q = Number(qty || 1);
+            const size = (sizeOption || 'Standard').trim();
+            const found = items.find(function (x) { return x.productId === productId && x.sizeOption === size; });
+            if (!found) { return items; }
+            found.qty -= q;
+            const filtered = items.filter(function (x) { return x.qty > 0; });
+            write(filtered);
+            return filtered;
+          },
+          clear: function () { write([]); return []; },
+          count: function () { return read().reduce(function (s, x) { return s + Number(x.qty || 0); }, 0); }
+        };
+      }]);
+
+      app.run(['$rootScope', '$location', 'authService', function ($rootScope, $location, authService) {
+        $rootScope.globalError = '';
+        authService.waitForAuth().then(function (u) {
+          const path = $location.path();
+          const publicPaths = ['/home', '/about', '/login'];
+          if (!u && (path === '' || path === '/')) { $location.path('/home'); return; }
+          if (!u && publicPaths.indexOf(path) === -1) { $location.path('/login'); return; }
+          if (u && (path === '' || path === '/' || path === '/login')) { $location.path('/catalog'); }
+        });
+      }]);
+
+      app.controller('NavController', ['$scope', '$location', 'authService', function ($scope, $location, authService) {
+        $scope.isLoggedIn = false;
+        $scope.isAdmin = false;
+        $scope.$watch(function () { return authService.getCurrentUser(); }, function (u) { $scope.isLoggedIn = !!u; });
+        $scope.$watch(function () { return authService.isAdmin(); }, function (v) { $scope.isAdmin = !!v; });
+        $scope.logout = function () { authService.logout().then(function () { $location.path('/login'); }); };
+      }]);
+
+      app.controller('LoginController', ['$scope', '$location', '$rootScope', 'authService', function ($scope, $location, $rootScope, authService) {
+        $scope.isRegisterMode = false;
+        $scope.loginRole = 'user';
+        $scope.authForm = { email: '', password: '' };
+
+        $scope.setRole = function (role) {
+          $scope.loginRole = role === 'admin' ? 'admin' : 'user';
+          $rootScope.globalError = '';
+        };
+
+        $scope.toggleMode = function () {
+          $scope.isRegisterMode = !$scope.isRegisterMode;
+          $rootScope.globalError = '';
+        };
+
+        $scope.submitAuth = function (form) {
+          if (form.$invalid) { return; }
+
+          const email = ($scope.authForm.email || '').trim();
+          const pass = $scope.authForm.password || '';
+          const role = $scope.loginRole === 'admin' ? 'admin' : 'user';
+
+          if (role === 'admin' && !authService.isAdminEmail(email)) {
+            $rootScope.globalError = 'This email is not allowed for Admin Login.';
+            return;
+          }
+
+          const action = $scope.isRegisterMode ? authService.register(email, pass) : authService.login(email, pass);
+          action.then(function () {
+            authService.setRole(role);
+            $rootScope.globalError = '';
+            $location.path('/catalog');
+          }).catch(function (err) {
+            $rootScope.globalError = (err && err.message) || 'Auth failed';
+          });
+        };
+      }]);
+
+      app.controller('DashboardController', ['$scope', 'firebaseStore', function ($scope, firebaseStore) {
+        $scope.stats = { totalProducts: 0, totalOrders: 0, pendingOrders: 0, revenue: 0 };
+        $scope.showRevenue = false;
+        $scope.products = [];
+        $scope.orders = [];
+
+        function safeApply() { if (!$scope.$$phase) { $scope.$applyAsync(); } }
+        function recalc() {
+          const orders = $scope.orders || [];
+          $scope.stats.totalProducts = ($scope.products || []).length;
+          $scope.stats.totalOrders = orders.length;
+          $scope.stats.pendingOrders = orders.filter(function (o) { return o.status === 'Pending'; }).length;
+          $scope.stats.revenue = orders.reduce(function (s, o) { return s + Number(o.totalWithGst || 0); }, 0);
+        }
+        $scope.toggleRevenue = function () {
+          $scope.showRevenue = !$scope.showRevenue;
+        };
+
+        firebaseStore.ensureSeedProducts().then(function () {
+          firebaseStore.productsRef.on('value', function (s) { $scope.products = firebaseStore.mapSnapshot(s); recalc(); safeApply(); });
+        });
+        firebaseStore.ordersRef.on('value', function (s) { $scope.orders = firebaseStore.mapSnapshot(s); recalc(); safeApply(); });
+      }]);
+
+      app.controller('CatalogController', ['$scope', '$location', 'firebaseStore', 'cartService', function ($scope, $location, firebaseStore, cartService) {
+        $scope.products = [];
+        $scope.cartCount = 0;
+        $scope.selectedSizes = {};
+        function safeApply() { if (!$scope.$$phase) { $scope.$applyAsync(); } }
+        function refreshCart() { $scope.cartCount = cartService.count(); }
+        function defaultSize(product) {
+          const options = product && product.sizeOptions ? product.sizeOptions : [];
+          return options.length ? options[0] : 'Standard';
+        }
+
+        $scope.addToCart = function (product) {
+          const chosenSize = $scope.selectedSizes[product.id] || defaultSize(product);
+          cartService.add(product.id, chosenSize, 1);
+          refreshCart();
+        };
+        $scope.goToOrders = function () {
+          $location.path('/orders');
+        };
+
+        firebaseStore.ensureSeedProducts().then(function () {
+          firebaseStore.productsRef.on('value', function (s) {
+            $scope.products = firebaseStore.mapSnapshot(s).filter(function (p) {
+              return String(p.name || '').trim().toLowerCase() !== 'harsh jain';
+            });
+            $scope.products.forEach(function (p) {
+              if (!$scope.selectedSizes[p.id]) {
+                $scope.selectedSizes[p.id] = defaultSize(p);
+              }
+            });
+            refreshCart();
+            safeApply();
+          });
+        });
+      }]);
+
+      app.controller('OrdersController', ['$scope', '$location', 'firebaseStore', 'cartService', 'authService', function ($scope, $location, firebaseStore, cartService, authService) {
+        $scope.products = [];
+        $scope.orders = [];
+        $scope.cartItems = [];
+        $scope.gstRate = 18;
+        $scope.orderForm = { status: 'Pending', sizeOption: '' };
+        $scope.orderCalc = { unitPrice: 0, subtotal: 0, gstAmount: 0, totalWithGst: 0 };
+        $scope.selectedProduct = null;
+        $scope.editOrderId = null;
+        $scope.isAdmin = authService.isAdmin();
+
+        function safeApply() { if (!$scope.$$phase) { $scope.$applyAsync(); } }
+        function getProductById(id) { return ($scope.products || []).find(function (p) { return p.id === id; }) || null; }
+
+        $scope.getProductName = function (id) {
+          const p = getProductById(id);
+          return p ? p.name : 'Unknown Product';
+        };
+
+        $scope.getProductImage = function (id) {
+          const p = getProductById(id);
+          return p ? p.imageUrl : '/assets/horizon-logo.jpeg';
+        };
+
+        $scope.onOrderProductChange = function () {
+          $scope.selectedProduct = getProductById($scope.orderForm.productId);
+          if ($scope.selectedProduct && $scope.selectedProduct.sizeOptions && $scope.selectedProduct.sizeOptions.length) {
+            if (!$scope.orderForm.sizeOption || $scope.selectedProduct.sizeOptions.indexOf($scope.orderForm.sizeOption) === -1) {
+              $scope.orderForm.sizeOption = $scope.selectedProduct.sizeOptions[0];
+            }
+          } else {
+            $scope.orderForm.sizeOption = 'Standard';
+          }
+          $scope.recalculateOrder();
+        };
+
+        $scope.recalculateOrder = function () {
+          const p = getProductById($scope.orderForm.productId);
+          const unit = Number(p ? p.price : 0);
+          const qty = Number($scope.orderForm.quantity || 0);
+          const subtotal = unit * qty;
+          const gst = subtotal * ($scope.gstRate / 100);
+          $scope.orderCalc = { unitPrice: unit, subtotal: subtotal, gstAmount: gst, totalWithGst: subtotal + gst };
+        };
+
+        $scope.saveOrder = function (form) {
+          if (form.$invalid) { return; }
+          const payload = {
+            customer: ($scope.orderForm.customer || '').trim(),
+            productId: $scope.orderForm.productId,
+            sizeOption: $scope.orderForm.sizeOption || 'Standard',
+            quantity: Number($scope.orderForm.quantity),
+            status: $scope.orderForm.status,
+            unitPrice: Number($scope.orderCalc.unitPrice),
+            subtotal: Number($scope.orderCalc.subtotal),
+            gstRate: Number($scope.gstRate),
+            gstAmount: Number($scope.orderCalc.gstAmount),
+            totalWithGst: Number($scope.orderCalc.totalWithGst),
+            updatedAt: new Date().toISOString()
+          };
+
+          if ($scope.editOrderId) {
+            firebaseStore.ordersRef.child($scope.editOrderId).update(payload);
+          } else {
+            payload.createdAt = new Date().toISOString();
+            firebaseStore.ordersRef.push(payload);
+            $scope.cartItems = cartService.consume(payload.productId, payload.sizeOption, payload.quantity);
+          }
+
+          $scope.resetOrderForm(form);
+        };
+
+        $scope.editOrder = function (o) {
+          $scope.editOrderId = o.id;
+          $scope.orderForm = { customer: o.customer, productId: o.productId, sizeOption: o.sizeOption || 'Standard', quantity: o.quantity, status: o.status || 'Pending' };
+          $scope.onOrderProductChange();
+        };
+
+        $scope.deleteOrder = function (id) {
+          if (confirm('Delete this order?')) { firebaseStore.ordersRef.child(id).remove(); }
+        };
+
+        $scope.resetOrderForm = function (form) {
+          $scope.editOrderId = null;
+          $scope.orderForm = { customer: '', productId: '', sizeOption: '', quantity: null, status: 'Pending' };
+          $scope.selectedProduct = null;
+          $scope.orderCalc = { unitPrice: 0, subtotal: 0, gstAmount: 0, totalWithGst: 0 };
+          if (form) { form.$setPristine(); form.$setUntouched(); }
+        };
+
+        function refreshCart() {
+          $scope.cartItems = cartService.list();
+        }
+
+        $scope.useCartItem = function (item) {
+          $scope.orderForm.productId = item.productId;
+          $scope.orderForm.sizeOption = item.sizeOption || 'Standard';
+          $scope.orderForm.quantity = item.qty;
+          $scope.onOrderProductChange();
+        };
+
+        $scope.clearCart = function () {
+          $scope.cartItems = cartService.clear();
+        };
+
+        const preselectedOrderId = $location.search().orderId;
+        function applyOrderEditById(orderId) {
+          if (!orderId) { return; }
+          const target = ($scope.orders || []).find(function (o) { return o.id === orderId; });
+          if (target) {
+            $scope.editOrder(target);
+          }
+        }
+
+        firebaseStore.ensureSeedProducts().then(function () {
+          firebaseStore.productsRef.on('value', function (s) {
+            $scope.products = firebaseStore.mapSnapshot(s).filter(function (p) {
+              return String(p.name || '').trim().toLowerCase() !== 'harsh jain';
+            });
+            if (!$scope.orderForm.productId && $scope.cartItems.length) {
+              $scope.orderForm.productId = $scope.cartItems[0].productId;
+              $scope.orderForm.quantity = $scope.cartItems[0].qty;
+            }
+            $scope.selectedProduct = getProductById($scope.orderForm.productId);
+            $scope.recalculateOrder();
+            refreshCart();
+            safeApply();
+          });
+        });
+
+        firebaseStore.ordersRef.on('value', function (s) {
+          $scope.orders = firebaseStore.mapSnapshot(s);
+          applyOrderEditById(preselectedOrderId);
+          safeApply();
+        });
+
+        const preselectedProductId = $location.search().productId;
+        if (preselectedProductId) {
+          $scope.orderForm.productId = preselectedProductId;
+        }
+        refreshCart();
+      }]);
+
+      app.controller('OrderHistoryController', ['$scope', '$location', 'firebaseStore', function ($scope, $location, firebaseStore) {
+        $scope.products = [];
+        $scope.orders = [];
+        $scope.pendingCount = 0;
+        $scope.deliveredCount = 0;
+
+        function safeApply() { if (!$scope.$$phase) { $scope.$applyAsync(); } }
+        function getProductById(id) { return ($scope.products || []).find(function (p) { return p.id === id; }) || null; }
+
+        function recalc() {
+          const orders = $scope.orders || [];
+          $scope.pendingCount = orders.filter(function (o) { return o.status === 'Pending'; }).length;
+          $scope.deliveredCount = orders.filter(function (o) { return o.status === 'Delivered'; }).length;
+        }
+
+        $scope.getProductName = function (id) {
+          const p = getProductById(id);
+          return p ? p.name : 'Unknown Product';
+        };
+        $scope.getProductImage = function (id) {
+          const p = getProductById(id);
+          return p ? p.imageUrl : '/assets/horizon-logo.jpeg';
+        };
+        $scope.goEdit = function (order) {
+          $location.path('/orders').search({ orderId: order.id });
+        };
+        $scope.deleteOrder = function (id) {
+          if (confirm('Delete this order?')) { firebaseStore.ordersRef.child(id).remove(); }
+        };
+
+        firebaseStore.ensureSeedProducts().then(function () {
+          firebaseStore.productsRef.on('value', function (s) {
+            $scope.products = firebaseStore.mapSnapshot(s).filter(function (p) {
+              return String(p.name || '').trim().toLowerCase() !== 'harsh jain';
+            });
+            safeApply();
+          });
+        });
+        firebaseStore.ordersRef.on('value', function (s) {
+          $scope.orders = firebaseStore.mapSnapshot(s);
+          recalc();
+          safeApply();
+        });
+      }]);
+    })();
+  </script>
+</body>
+</html>
+
+
+

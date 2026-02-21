@@ -1,0 +1,21 @@
+.hero {
+  text-align: center;
+  padding: 80px;
+  animation: fadeIn 2s;
+}
+
+.logo {
+  width: 200px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; }
+}
+
+button {
+  background: #d32f2f;
+  color: white;
+  padding: 12px 24px;
+  border: none;
+}
